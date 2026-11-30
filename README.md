@@ -25,11 +25,11 @@ A Python automation tool that searches YouTube for channels matching specified n
 - **Language**: Python 3.x
 - **Browser Automation**: [Playwright](https://playwright.dev/python/) (Chromium, headless or headed)
 - **Google Sheets API**: [gspread](https://github.com/burnash/gspread) with service account auth
-- **Stdlib only otherwise**: e, 	ime, sys
+- **Stdlib only otherwise**: import time, sys
 
 ## Project Structure
 
-`
+```
 BrandKitScale/
 ├── youtube_scraper.py      # Main entry point — orchestration + scraping logic
 ├── debug_youtube.py        # Dev utility: tests YouTube search/selector flow for one niche
@@ -40,7 +40,7 @@ BrandKitScale/
 ├── clear_ignored.py        # Dev utility: wipes the "Ignored" worksheet (keeps header)
 ├── .gitignore              # Excludes __pycache__, .vscode, credentials.json
 └── credentials.json        # (gitignored) Google service account key — REQUIRED at runtime
-`
+```
 
 ## Setup
 
@@ -55,16 +55,16 @@ BrandKitScale/
    - Worksheet 1 (index 1): "Influenceri" - receives qualified channel URLs (append-only)
    - Worksheet named "Ignored" - receives rejected channels [URL, reason] (append-only)
 4. Install dependencies:
-   `ash
+   ```bash
    pip install gspread playwright
    playwright install chromium
-   `
+   ```
 
-> **No equirements.txt exists in this repo.** The two third-party dependencies are gspread and playwright. If you add a equirements.txt, pin versions you have tested.
+> **No requirements.txt exists in this repo.** The two third-party dependencies are gspread and playwright. If you add a requirements.txt, pin versions you have tested.
 
 ## Running
 
-`ash
+```bash
 # Main scraper (headed browser by default - see line 88 in youtube_scraper.py)
 python youtube_scraper.py
 
@@ -75,7 +75,7 @@ python test_youtube.py        # Quick selector smoke test for "fitness"
 python test_sheets.py         # Lists worksheets and niche count
 python check_progress.py      # Prints progress summary (OK count, totals)
 python clear_ignored.py       # Clears "Ignored" sheet, writes header row
-`
+```
 
 ## Configuration Notes
 
@@ -91,8 +91,8 @@ python clear_ignored.py       # Clears "Ignored" sheet, writes header row
 
 ## Limitations & Known Gaps
 
-- No equirements.txt or pyproject.toml - dependency versions unrecorded
-- No unit tests (the 	est_*.py files are manual smoke tests, not automated)
+- No requirements.txt or pyproject.toml - dependency versions unrecorded
+- No unit tests (the `test_*.py` files are manual smoke tests, not automated)
 - No logging library - uses print() statements
 - No CLI argument parsing - all config is hardcoded in youtube_scraper.py
 - Service account key (credentials.json) must be manually placed; not managed by the tool
