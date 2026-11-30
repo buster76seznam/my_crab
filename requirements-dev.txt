@@ -1,0 +1,4 @@
+# Development / test dependencies (optional).
+# Runtime dependencies are listed in requirements.txt.
+-r requirements.txt
+pytest>=8.0.0

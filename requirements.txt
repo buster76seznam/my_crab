@@ -1,0 +1,6 @@
+# Third-party dependencies for BrandKitScale (my_crab).
+# Minimum-version constraints, not exact pins: these are the libraries the
+# code imports (gspread for Google Sheets, Playwright for browser automation).
+# Playwright also needs its browser installed once: `playwright install chromium`.
+gspread>=6.0.0
+playwright>=1.40.0
